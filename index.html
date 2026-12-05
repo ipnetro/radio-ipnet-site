@@ -362,9 +362,10 @@ async function loadNow(){
   try{const r=await fetch(API+'/nowplaying/'+encodeURIComponent(s.id),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
    const song=(j.now_playing&&j.now_playing.song)||{};
    const title=(song.title||'').trim(),artist=(song.artist||'').trim();
-   np[s.id]={title,artist,text:song.text||(artist?artist+' — '+title:title),art:song.art,
+   const clean=t=>String(t||'').replace(/^\s*-\s*/,'').trim();
+   np[s.id]={title:clean(title),artist,text:artist&&title?artist+' — '+title:clean(title||song.text),art:song.art,
     listeners:j.listeners&&j.listeners.current!=null?j.listeners.current:null,
-    history:(j.song_history||[]).map(e=>({t:e.played_at?hm(e.played_at):'',text:e.song?(e.song.artist?e.song.artist+' — '+e.song.title:e.song.title):''})).filter(e=>e.text)};
+    history:(j.song_history||[]).map(e=>({t:e.played_at?hm(e.played_at):'',text:e.song?(e.song.artist?e.song.artist+' — '+e.song.title:clean(e.song.title||e.song.text)):''})).filter(e=>e.text)};
   }catch(e){np[s.id]=np[s.id]||{text:'Live acum'}}
  }));
  renderStations();renderNow();
