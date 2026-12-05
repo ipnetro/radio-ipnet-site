@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio IP-NET</title>
+<meta name="description" content="Radio IP-NET – Online Radio. Worldwide. Anytime. Anywhere. Ascultă live Radio Angel Hip-Hop, Dance, Pop și Radio Tequila Club.">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Radio IP-NET – Online Radio">
+<meta property="og:description" content="Worldwide. Anytime. Anywhere.">
+<meta property="og:image" content="img/banner.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: o stație de radio noaptea, neon roșu și albastru, energie de studio live.
+IDEA: pagina se poartă ca un pupitru de emisie: afișul pe ecran mare, consola cu butonul ON AIR mereu jos.
+PICTURE: afișul Radio IP-NET (globul, microfonul, căștile) pe toată lățimea, cu dalele reale peste el.
+COLOUR and TYPE: negru adânc, roșu #ff1a2e, albastru neon #1ec8ff; Exo 2 italic pentru titluri ca în logo.
+LAYOUT: nav fix sus, afiș, apoi benzi: Live, Emisiuni, Program, Știri, Despre noi, Contact; player fix jos.
+*/
+:root{color-scheme:dark;--bg:#06070b;--bg2:#0d0f17;--panel:#131624;--line:#22263a;--ink:#f3f5fb;--mut:#a7adc2;--red:#ff1a2e;--red2:#c3001a;--blue:#1ec8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Exo 2",system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:800;font-style:italic;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h2 span{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px);border-top:1px solid var(--line)}
+.band.alt{background:radial-gradient(1200px 400px at 80% 0%,rgba(30,200,255,.08),transparent 70%),var(--bg2)}
+.lead{color:var(--mut);max-width:62ch;font-size:17px}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(4,5,9,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(30,200,255,.35);box-shadow:0 1px 18px rgba(30,200,255,.15)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:68px;padding:0 max(3vw,12px)}
+.burger{width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;border-radius:8px}
+.burger svg{width:28px;height:28px}
+.brand{display:flex;align-items:center}
+.brand img{height:38px;width:auto}
+.menu{display:flex;gap:clamp(14px,2.4vw,40px);margin-left:auto;list-style:none;padding:0;margin-block:0}
+.menu a{text-decoration:none;font-weight:600;font-size:17px;padding:22px 0;position:relative;color:#e9ecf5}
+.menu a:hover,.menu a.on{color:var(--red)}
+.menu a.on::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:3px;border-radius:3px;background:var(--red);box-shadow:0 0 10px var(--red)}
+.livebtn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(var(--red),var(--red2));color:#fff;border:0;border-radius:10px;padding:10px 18px;font:800 18px "Exo 2",sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(255,26,46,.55);text-decoration:none;white-space:nowrap}
+.livebtn svg{width:22px;height:22px}
+.livebtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 30px rgba(255,26,46,.95)}}
+/* hero */
+.hero{position:relative;background:#000}
+.hero picture img{width:100%;height:auto}
+.tiles{position:absolute;inset:0}
+.tiles a{position:absolute;top:75%;height:17%;border-radius:12px;outline-offset:2px}
+.tiles a:hover{background:rgba(255,255,255,.06);box-shadow:0 0 24px rgba(30,200,255,.35) inset}
+.tiles a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero-cta{display:none}
+/* stations */
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.st{background:linear-gradient(160deg,#171a2b,#0c0e16);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:16px;align-items:center;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:border-color .2s,transform .2s}
+.st:hover{border-color:var(--blue);transform:translateY(-2px)}
+.st.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 28px rgba(255,26,46,.3)}
+.st .art{width:72px;height:72px;border-radius:12px;flex:none;object-fit:cover;background:#000}
+.st b{display:block;font-size:18px;font-style:italic}
+.st small{display:block;color:var(--mut);font-size:13px;letter-spacing:.04em}
+.st .np{display:block;color:#dfe3ef;font-size:14px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st .ls{color:var(--mut);font-size:13px}
+.nowbox{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:36px;align-items:start}
+.nowbox .cover{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 40px rgba(30,200,255,.15);aspect-ratio:1;background:#000}
+.nowbox .cover img{width:100%;height:100%;object-fit:cover}
+.nowtitle{font-size:clamp(24px,3vw,34px);font-weight:800;font-style:italic;margin:6px 0 0}
+.nowartist{color:var(--blue);font-size:18px;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#fff;background:var(--red);border-radius:6px;padding:2px 10px}
+.tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hist{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.hist li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);color:#d9ddea}
+.hist li time{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--mut)}
+/* feature grid */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.split img{border-radius:18px;border:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.feat b{display:block;font-style:italic;font-size:18px;margin-bottom:2px}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+/* program */
+.sched{list-style:none;padding:0;margin:22px 0 0}
+.sched li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sched .h{font-size:24px;font-weight:800;font-style:italic;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sched b{display:block}
+.sched span{color:var(--mut);font-size:15px}
+/* news */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.news article{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.news article img{aspect-ratio:3/1;object-fit:cover;width:100%}
+.news .in{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.news time{color:var(--blue);font-size:13px;font-weight:600}
+.news h3{font-size:21px;margin:0}
+.news p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--blue);color:#fff;text-decoration:none;font-weight:600;align-self:flex-start}
+.btn:hover{background:rgba(30,200,255,.12)}
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.clist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.clist li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.clist small{display:block;color:var(--mut)}
+.clist a{font-weight:600;color:var(--blue);word-break:break-word}
+form{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{font-weight:600;font-size:15px}
+input,textarea{width:100%;font:16px "Exo 2",sans-serif;color:var(--ink);background:#0a0c13;border:1px solid var(--line);border-radius:10px;padding:12px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+textarea{min-height:120px;resize:vertical}
+.formmsg{color:var(--blue);min-height:1.4em;margin:0}
+footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);background:#030407;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+footer img{width:80px;border-radius:10px}
+footer .fl{display:flex;gap:14px;align-items:center}
+/* player bar */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#06070b;border-top:1px solid rgba(255,26,46,.5);box-shadow:0 -4px 30px rgba(255,26,46,.18)}
+.player .wrap{display:flex;align-items:center;gap:14px;height:78px;padding:0 max(3vw,12px)}
+.pp{width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(var(--red),var(--red2));color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 0 18px rgba(255,26,46,.6)}
+.pp svg{width:26px;height:26px}
+.player .art{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:#000}
+.player .meta{flex:1;overflow:hidden}
+.player .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:italic}
+.player .meta span{display:block;color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq{display:flex;gap:3px;align-items:flex-end;height:26px;flex:none}
+.eq i{width:4px;background:var(--blue);border-radius:2px;height:6px}
+.playing .eq i{animation:eq 1s infinite ease-in-out}
+.eq i:nth-child(2){animation-delay:-.3s!important;background:var(--red)}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important;background:var(--red)}
+@keyframes eq{0%,100%{height:5px}50%{height:24px}}
+.vol{display:flex;align-items:center;gap:8px;flex:none}
+.vol button{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.vol svg{width:22px;height:22px}
+.vol input{width:110px;padding:0;accent-color:var(--red)}
+.sel{flex:none}
+.sel select{font:600 15px "Exo 2",sans-serif;color:#fff;background:#0f1220;border:1px solid var(--line);border-radius:10px;height:44px;padding:0 10px}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.open{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.drawer nav{position:absolute;left:0;top:0;bottom:0;width:min(300px,84vw);background:#0b0d15;border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:4px}
+.drawer nav img{width:200px;margin-bottom:16px}
+.drawer nav a{text-decoration:none;font-size:20px;font-weight:600;padding:12px 8px;border-radius:8px}
+.drawer nav a:hover{background:var(--panel);color:var(--red)}
+@media(max-width:1000px){.menu{display:none}.livebtn{margin-left:auto}.vol input{display:none}}
+@media(max-width:720px){
+ .nowbox,.split,.cgrid{grid-template-columns:minmax(0,1fr)}
+ .nowbox .cover{max-width:300px}
+ .brand img{height:28px}
+ .nav .wrap{gap:10px}
+ .livebtn{padding:8px 12px;font-size:16px}
+ .sel{display:none}
+ .player .wrap{gap:10px}
+ .hero-cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 16px;background:#000}
+ .hero-cta a{flex:1 1 30%;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+ .sched li{grid-template-columns:84px minmax(0,1fr)}
+ .sched .h{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+ <div class="wrap">
+  <button class="burger" id="burger" aria-label="Deschide meniul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg></button>
+  <a class="brand" href="#acasa" aria-label="Radio IP-NET, acasă"><img src="img/navlogo.png" alt="Radio IP-NET" width="385" height="60"></a>
+  <ul class="menu" id="menu">
+   <li><a href="#acasa" class="on">Acasă</a></li>
+   <li><a href="#emisiuni">Emisiuni</a></li>
+   <li><a href="#program">Program</a></li>
+   <li><a href="#stiri">Știri</a></li>
+   <li><a href="#despre">Despre noi</a></li>
+   <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="livebtn" id="liveBtn" aria-label="Ascultă live">LIVE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></button>
+ </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+ <div class="bg" data-close></div>
+ <nav aria-label="Meniu">
+  <img src="img/navlogo.png" alt="Radio IP-NET">
+  <a href="#acasa" data-close>Acasă</a><a href="#live" data-close>Ascultă live</a><a href="#emisiuni" data-close>Emisiuni</a><a href="#program" data-close>Program</a><a href="#stiri" data-close>Știri</a><a href="#despre" data-close>Despre noi</a><a href="#contact" data-close>Contact</a>
+ </nav>
+</div>
+
+<main>
+<section class="hero" id="acasa" aria-label="Radio IP-NET – Online Radio. Worldwide. Anytime. Anywhere.">
+ <picture>
+  <source media="(max-width:720px)" srcset="img/hero-sm.jpg">
+  <img src="img/hero.jpg" width="1774" height="792" alt="Radio IP-NET – Online Radio. Worldwide. Anytime. Anywhere. Music, News, Culture, Worldwide, Live">
+ </picture>
+ <div class="tiles">
+  <a href="#live" style="left:22.5%;width:10%"><span>Music</span></a>
+  <a href="#stiri" style="left:34%;width:9.5%"><span>News</span></a>
+  <a href="#emisiuni" style="left:45%;width:11%"><span>Culture</span></a>
+  <a href="#despre" style="left:57%;width:11.5%"><span>Worldwide</span></a>
+  <a href="#live" data-play style="left:69.5%;width:9%"><span>Live</span></a>
+ </div>
+</section>
+<div class="hero-cta"><a href="#live" data-play>▶ Ascultă live</a><a href="#program">Program</a><a href="#stiri">Știri</a></div>
+
+<section class="band" id="live">
+ <div class="wrap">
+  <h2>Ascultă <span>live</span></h2>
+  <p class="lead">Patru posturi, non-stop. Alege unul și apasă play: muzica pornește imediat și continuă cât navighezi pe site.</p>
+  <div class="stations" id="stations"></div>
+  <div class="nowbox">
+   <div class="cover"><img id="bigArt" src="img/logo-app.jpg" alt="Copertă melodie"></div>
+   <div>
+    <span class="tag"><i></i> ON AIR</span>
+    <p class="nowartist" id="bigStation" style="margin:10px 0 0">Radio Angel Hip-Hop</p>
+    <p class="nowtitle" id="bigTitle">Apasă play pentru a asculta</p>
+    <p class="muted" id="bigArtist" style="margin:2px 0 0"></p>
+    <p class="muted" id="listeners" style="margin:6px 0 0;font-size:14px"></p>
+    <h3 style="margin-top:22px;font-size:20px">Ultimele melodii difuzate</h3>
+    <ul class="hist" id="hist"><li class="muted">Se încarcă istoricul…</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="emisiuni">
+ <div class="wrap split">
+  <div>
+   <h2>Emisiuni <span>live</span>, din studio</h2>
+   <p class="lead">Radio IP-NET aduce împreună patru posturi tematice, fiecare cu muzica și stilul lui, difuzate online pentru ascultători de oriunde.</p>
+   <div class="feat">
+    <div><b>Emisiuni live</b><p>Transmisiuni în direct pe toate posturile.</p></div>
+    <div><b>Program variat</b><p>Hip-hop, dance, pop și club, după cum ai chef.</p></div>
+    <div><b>Muzică non-stop</b><p>24 de ore din 24, 7 zile din 7.</p></div>
+    <div><b>Știri și actualități</b><p>Noutăți despre radio și aplicație.</p></div>
+    <div><b>Invitați speciali</b><p>Artiști și DJ în emisiuni dedicate.</p></div>
+    <div><b>Cereri de melodii</b><p>Pe Radio Angel Hip-Hop, din aplicația Android.</p></div>
+   </div>
+  </div>
+  <img src="img/studio.jpg" width="1254" height="706" alt="Studioul Radio IP-NET, ON AIR">
+ </div>
+</section>
+
+<section class="band" id="program">
+ <div class="wrap split">
+  <div>
+   <h2>Program</h2>
+   <p class="lead">Toate posturile emit non-stop. Când un post are emisiuni programate, ele apar aici automat.</p>
+   <ul class="sched" id="sched"></ul>
+  </div>
+  <img src="img/logo-program.jpg" width="700" height="700" alt="Radio IP-NET Online Radio – Music, News, Culture, Worldwide" style="width:min(100%,520px);justify-self:center">
+ </div>
+</section>
+
+<section class="band alt" id="stiri">
+ <div class="wrap">
+  <h2>Știri</h2>
+  <p class="lead">Noutăți despre Radio IP-NET și aplicația de radio.</p>
+  <div class="news">
+   <article><img src="img/banner.jpg" alt="Radio IP-NET Online Radio"><div class="in"><time>Decembrie 2026</time><h3>Site nou Radio IP-NET</h3><p>Acum poți asculta toate posturile direct din browser, cu melodia curentă și istoricul pieselor difuzate.</p><a class="btn" href="#live">Ascultă acum</a></div></article>
+   <article><img src="img/logo-app.jpg" alt="Aplicația Radio IP-NET" style="object-position:center 60%"><div class="in"><time>Aplicația Android</time><h3>Radio Ip-NeT pentru Android</h3><p>Ascultă în fundal, cu control din notificare, ecranul de blocare și widget. Posturi favorite, istoric și egalizator.</p><a class="btn" href="https://github.com/ipnetro/Radio.Red-Black/releases/latest">Descarcă APK</a></div></article>
+   <article><img src="img/ipnet-hosting.jpg" alt="IP-NET Hosting" style="object-position:center 70%"><div class="in"><time>IP-NET</time><h3>Parte din familia IP-NET</h3><p>Radio IP-NET rulează pe infrastructura IP-NET Hosting, pentru un stream stabil oriunde în lume.</p><a class="btn" href="#despre">Despre noi</a></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="despre">
+ <div class="wrap split">
+  <img src="img/logo-about.jpg" width="700" height="700" alt="Radio IP-NET Online Radio" style="width:min(100%,480px)">
+  <div>
+   <h2>Despre <span>noi</span></h2>
+   <p class="lead">Radio IP-NET este un radio online: <b>Worldwide. Anytime. Anywhere.</b> Reunim posturile Radio Angel Hip-Hop, Radio Angel Dance, Radio Angel Pop și Radio Tequila Club într-un singur loc, pe site și în aplicația Android.</p>
+   <p class="lead">Fără cont, fără abonament: alegi postul și asculți. Stream-ul vine direct de la serverul nostru de radio, iar informațiile despre melodii se actualizează în timp real.</p>
+   <a class="livebtn" href="#live" data-play style="margin-top:10px">Ascultă LIVE</a>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="contact">
+ <div class="wrap cgrid">
+  <div>
+   <h2>Contact</h2>
+   <p class="lead">Ai o propunere, o dedicație sau ai găsit o problemă? Scrie-ne.</p>
+   <ul class="clist">
+    <li><small>GitHub</small><a href="https://github.com/ipnetro">github.com/ipnetro</a></li>
+    <li><small>Probleme cu aplicația</small><a href="https://github.com/ipnetro/Radio.Red-Black/issues">Raportează o problemă</a></li>
+    <li><small>Server radio</small><a href="https://radio.ip-net.ro">radio.ip-net.ro</a></li>
+   </ul>
+  </div>
+  <form id="cform">
+   <label for="cn">Nume</label><input id="cn" name="name" autocomplete="name" required>
+   <label for="cm">Mesaj</label><textarea id="cm" name="message" required></textarea>
+   <button class="livebtn" type="submit" style="justify-self:start">Trimite</button>
+   <p class="formmsg" id="formmsg" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fl"><img src="img/ipnet-hosting.jpg" alt="IP-NET Hosting"><span>© <span id="yr"></span> Radio IP-NET · Worldwide. Anytime. Anywhere.</span></div>
+  <span>Powered by IP-NET Hosting</span>
+ </div>
+</footer>
+
+<div class="player" id="player" aria-label="Player radio">
+ <div class="wrap">
+  <button class="pp" id="pp" aria-label="Pornește"><svg viewBox="0 0 24 24" fill="currentColor" id="ppIcon"><path d="M8 5v14l11-7z"/></svg></button>
+  <img class="art" id="art" src="img/icon.png" alt="">
+  <div class="meta"><b id="mTitle">Radio IP-NET</b><span id="mSub">Alege un post și apasă play</span></div>
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <label class="sel"><span style="position:absolute;width:1px;height:1px;overflow:hidden">Post</span><select id="sel"></select></label>
+  <div class="vol"><button id="mute" aria-label="Fără sunet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><input type="range" id="vol" min="0" max="1" step="0.01" value="0.9" aria-label="Volum"></div>
+ </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+{
+const API='https://radio.ip-net.ro/api';
+const STATIONS=[
+ {id:'radio_angel_hip-hop',name:'Radio Angel Hip-Hop',sub:'HIP-HOP • LIVE',url:'https://radio.ip-net.ro/listen/radio_angel_hip-hop/radio.mp3'},
+ {id:'radioangeldance',name:'Radio Angel Dance',sub:'DANCE • LIVE',url:'https://radio.ip-net.ro/listen/radioangeldance/radio.mp3'},
+ {id:'radio_angel__pop',name:'Radio Angel Pop',sub:'POP • LIVE',url:'https://radio.ip-net.ro/listen/radio_angel__pop/radio.mp3'},
+ {id:'radio_tequila_club',name:'Radio Tequila Club',sub:'CLUB • LIVE',url:'https://radio.ip-net.ro/listen/radio_tequila_club/radio.mp3'}
+];
+const $=s=>document.getElementById(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const audio=$('audio'),np={};
+let cur=0;
+try{const s=localStorage.getItem('ipnet_station');if(s!==null&&STATIONS[+s])cur=+s;const v=localStorage.getItem('ipnet_vol');if(v!==null)$('vol').value=v}catch(e){}
+audio.volume=+$('vol').value;
+
+function renderStations(){
+ $('stations').innerHTML=STATIONS.map((s,i)=>{const n=np[s.id];const art=safeUrl(n&&n.art)||'img/icon.png';
+  return `<button class="st${i===cur?' on':''}" data-i="${i}" aria-pressed="${i===cur}"><img class="art" src="${esc(art)}" alt=""><span style="min-width:0"><b>${esc(s.name)}</b><small>${esc(s.sub)}</small><span class="np">${n&&n.text?esc(n.text):'Se încarcă…'}</span>${n&&n.listeners!=null?`<span class="ls">${n.listeners} ascultători</span>`:''}</span></button>`}).join('');
+ $('sel').innerHTML=STATIONS.map((s,i)=>`<option value="${i}"${i===cur?' selected':''}>${esc(s.name)}</option>`).join('');
+}
+function renderNow(){
+ const s=STATIONS[cur],n=np[s.id]||{};
+ const art=safeUrl(n.art)||'img/logo-app.jpg';
+ $('bigStation').textContent=s.name;
+ $('bigTitle').textContent=n.title||(n.text||'Muzică non-stop');
+ $('bigArtist').textContent=n.artist||'';
+ $('listeners').textContent=n.listeners!=null?n.listeners+' ascultători acum':'';
+ $('bigArt').src=art;
+ $('art').src=safeUrl(n.art)||'img/icon.png';
+ $('mTitle').textContent=n.text||s.name;
+ $('mSub').textContent=s.name+(audio.paused?'':' • LIVE');
+ const h=n.history||[];
+ $('hist').innerHTML=h.length?h.slice(0,8).map(x=>`<li><time>${esc(x.t)}</time><span>${esc(x.text)}</span></li>`).join(''):'<li class="muted">Istoricul nu este disponibil momentan.</li>';
+ if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:n.title||s.name,artist:n.artist||'Radio IP-NET',album:s.name,artwork:[{src:safeUrl(n.art)||new URL('img/icon.png',location.href).href,sizes:'512x512'}]})}catch(e){}}
+}
+const hm=ts=>{const d=new Date(ts*1000);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+async function loadNow(){
+ await Promise.all(STATIONS.map(async s=>{
+  try{const r=await fetch(API+'/nowplaying/'+encodeURIComponent(s.id),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+   const song=(j.now_playing&&j.now_playing.song)||{};
+   const title=(song.title||'').trim(),artist=(song.artist||'').trim();
+   np[s.id]={title,artist,text:song.text||(artist?artist+' — '+title:title),art:song.art,
+    listeners:j.listeners&&j.listeners.current!=null?j.listeners.current:null,
+    history:(j.song_history||[]).map(e=>({t:e.played_at?hm(e.played_at):'',text:e.song?(e.song.artist?e.song.artist+' — '+e.song.title:e.song.title):''})).filter(e=>e.text)};
+  }catch(e){np[s.id]=np[s.id]||{text:'Live acum'}}
+ }));
+ renderStations();renderNow();
+}
+async function loadSchedule(){
+ const out=[];
+ await Promise.all(STATIONS.map(async s=>{try{const r=await fetch(API+'/station/'+encodeURIComponent(s.id)+'/schedule');if(!r.ok)return;const j=await r.json();(Array.isArray(j)?j:[]).forEach(e=>out.push({start:e.start_timestamp,end:e.end_timestamp,title:e.title||e.name,st:s.name}))}catch(e){}}));
+ out.sort((a,b)=>a.start-b.start);
+ const now=Date.now()/1000;
+ const items=out.filter(e=>e.end>now).slice(0,8);
+ $('sched').innerHTML=items.length?items.map(e=>`<li><span class="h">${hm(e.start)}</span><span><b>${esc(e.title)}</b><span>${esc(e.st)} · până la ${hm(e.end)}</span></span></li>`).join(''):
+  STATIONS.map(s=>`<li><span class="h">00–24</span><span><b>${esc(s.name)}</b><span>${esc(s.sub.replace(' • LIVE',''))} non-stop, 24/7</span></span></li>`).join('');
+}
+const ICON_PLAY='<path d="M8 5v14l11-7z"/>',ICON_PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+function sync(){
+ const on=!audio.paused;
+ $('ppIcon').innerHTML=on?ICON_PAUSE:ICON_PLAY;$('pp').setAttribute('aria-label',on?'Pauză':'Pornește');
+ $('player').classList.toggle('playing',on);$('liveBtn').classList.toggle('playing',on);
+ $('mSub').textContent=STATIONS[cur].name+(on?' • LIVE':'');
+}
+async function play(i){
+ if(i!=null&&i!==cur){cur=i;audio.src='';try{localStorage.setItem('ipnet_station',cur)}catch(e){}renderStations();renderNow()}
+ if(!audio.src||audio.src.indexOf(STATIONS[cur].url)!==0)audio.src=STATIONS[cur].url+'?t='+Date.now();
+ $('mSub').textContent='Se conectează…';
+ try{await audio.play()}catch(e){$('mSub').textContent='Nu am putut porni stream-ul. Încearcă din nou.'}
+ sync();
+}
+function stop(){audio.pause();audio.removeAttribute('src');audio.load();sync()}
+const toggle=()=>audio.paused?play():stop();
+$('pp').onclick=toggle;
+$('liveBtn').onclick=()=>{if(audio.paused)play();document.getElementById('live').scrollIntoView()};
+$('stations').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const i=+b.dataset.i;if(i===cur&&!audio.paused)stop();else play(i)};
+$('sel').onchange=e=>play(+e.target.value);
+document.querySelectorAll('[data-play]').forEach(a=>a.addEventListener('click',()=>{if(audio.paused)play()}));
+$('vol').oninput=e=>{audio.volume=+e.target.value;audio.muted=false;try{localStorage.setItem('ipnet_vol',e.target.value)}catch(_){}};
+$('mute').onclick=()=>{audio.muted=!audio.muted;$('wave').style.opacity=audio.muted?.2:1};
+audio.addEventListener('playing',sync);audio.addEventListener('pause',sync);
+audio.addEventListener('error',()=>{if(audio.getAttribute('src')){$('mSub').textContent='Stream indisponibil momentan.';sync()}});
+if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>play());navigator.mediaSession.setActionHandler('pause',stop);navigator.mediaSession.setActionHandler('stop',stop)}catch(e){}}
+// drawer
+const dr=$('drawer');
+$('burger').onclick=()=>{dr.classList.add('open');dr.setAttribute('aria-hidden','false')};
+dr.addEventListener('click',e=>{if(e.target.closest('[data-close]')){dr.classList.remove('open');dr.setAttribute('aria-hidden','true')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dr.classList.remove('open')});
+// active menu link
+const links=[...document.querySelectorAll('#menu a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='live'?'acasa':en.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+// contact (fără server: deschide e-mail-ul / GitHub)
+$('cform').addEventListener('submit',e=>{e.preventDefault();$('formmsg').textContent='Mulțumim, '+$('cn').value.trim()+'! Formularul va trimite mesajele după ce site-ul e pus pe server. Până atunci, scrie-ne pe GitHub.'});
+$('yr').textContent=new Date().getFullYear();
+renderStations();renderNow();loadNow();loadSchedule();
+setInterval(loadNow,20000);
+}
+</script>
+</body>
+</html>
